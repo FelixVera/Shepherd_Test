@@ -1,0 +1,67 @@
+{
+  "title": "My Book Twins",
+  "beta_label": "Beta version 0.1",
+  "description": "A Book Twin is someone who loves the books you love, and dislikes the books you dislike.",
+  "analyzed_count": 282,
+  "last_updated": "January 23, 2023",
+  "upgrade_text": "Upgrade to Pro",
+  "book_twins": [
+    {
+      "name": "Book Twin #1",
+      "dna_match": "High",
+      "matching_books": 15,
+      "reactions": {
+        "love": 5,
+        "neutral": 3,
+        "dislike": 2
+      },
+      "covers": [
+        "https://via.placeholder.com/48x72",
+        "https://via.placeholder.com/48x72",
+        "https://via.placeholder.com/48x72",
+        "https://via.placeholder.com/48x72"
+      ]
+    },
+    {
+      "name": "Book Twin #2",
+      "dna_match": "Medium",
+      "matching_books": 11,
+      "reactions": {
+        "love": 4,
+        "neutral": 4,
+        "dislike": 1
+      },
+      "covers": [
+        "https://via.placeholder.com/48x72",
+        "https://via.placeholder.com/48x72",
+        "https://via.placeholder.com/48x72"
+      ]
+    }
+  ],
+  "loved_books": [
+    {
+      "title": "Killer Men",
+      "meta": "Crowded by 5 Book Twins",
+      "cover": "https://via.placeholder.com/300x450"
+    },
+    {
+      "title": "Dungeon Crawler Carl",
+      "meta": "Loved by 4 Book Twins",
+      "cover": "https://via.placeholder.com/300x450"
+    },
+    {
+      "title": "Butcher’s Masquerade",
+      "meta": "Crowded by 3 Book Twins",
+      "cover": "https://via.placeholder.com/300x450"
+    },
+    {
+      "title": "Carl Doom Scenario",
+      "meta": "Loved by 2 Book Twins",
+      "cover": "https://via.placeholder.com/300x450"
+    }
+  ]
+
+}
+
+
+

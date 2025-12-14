@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <title>{{ title }}</title>
+    <meta charset="UTF-8">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+    <main class="container my-5">
+        <!--Section A-->
+        <section class="mb-5">
+            <div class="d-flex align-items-center gap-2 mb-2">
+                <h1 class="fw-bold mb-0">
+                    {{ title }}
+                </h1>
+
+                {% if beta_label %}
+                <span class="badge bg-light text-muted border">
+                    {{ beta_label }}
+                </span>
+                {% endif %}
+            </div>
+
+            <p class="text-muted mb-4">
+                {{ description }}
+            </p>
+
+            <div class="d-flex flex-wrap gap-4 text-muted small">
+                <div>
+                    <strong class="text-dark">{{ analyzed_count }}</strong>
+                    books analyzed
+                </div>
+
+                <div>
+                    <strong class="text-dark">Updated:</strong>
+                    {{ last_updated }}
+                </div>
+
+                {% if upgrade_text %}
+                <div>
+                    <a href="#" class="text-decoration-none">
+                        {{ upgrade_text }}
+                    </a>
+                </div>
+                {% endif %}
+            </div>
+        </section>
+        <!--Section B-->
+        <section class="mb-5">
+
+            <h2 class="fw-bold mb-2">
+                Meet your {{ book_twins|length }} Book Twins
+            </h2>
+
+            <p class="text-muted mb-4">
+                These are your closest Book DNA matches (they love what you love, and dislike what you dislike).
+            </p>
+
+            <div class="d-flex flex-column gap-3">
+
+                {% for twin in book_twins %}
+                <div class="card">
+                    <div class="card-body">
+                        <div class="d-flex justify-content-between align-items-start mb-3 flex-wrap gap-2">
+                            <div>
+                                <strong>{{ twin.name }}</strong>
+                                <div class="text-muted small">
+                                    {{ twin.matching_books }} matching books
+                                </div>
+                            </div>
+                            <span class="badge bg-light text-dark border">
+                                DNA match: {{ twin.dna_match }}
+                            </span>
+                        </div>
+
+                        <div class="d-flex gap-3 text-muted small mb-3">
+                            <div>❤️ {{ twin.reactions.love }}</div>
+                            <div>😐 {{ twin.reactions.neutral }}</div>
+                            <div>👎 {{ twin.reactions.dislike }}</div>
+                        </div>
+
+                        <div class="d-flex justify-content-between align-items-center flex-wrap gap-3">
+                            <div class="d-flex gap-2">
+                                {% for cover in twin.covers %}
+                                <img src="{{ cover }}" alt="Book cover" width="48" height="72" class="rounded">
+                                {% endfor %}
+                            </div>
+                            <a href="#" class="small text-decoration-none">
+                                See all matches →
+                            </a>
+                        </div>
+                    </div>
+                </div>
+                {% endfor %}
+            </div>
+        </section>
+        <!--Section C-->
+        <section class="mb-5">
+
+            <h2 class="fw-bold mb-3">
+                What do your Book Twins love?
+            </h2>
+
+            <div class="row g-3">
+
+                {% for book in loved_books %}
+                <div class="col-6 col-md-3">
+                    <div class="card h-100">
+
+                        <img src="{{ book.cover }}" class="card-img-top" alt="{{ book.title }}">
+
+                        <div class="card-body d-flex flex-column">
+                            <strong class="small mb-1">
+                                {{ book.title }}
+                            </strong>
+
+                            <p class="text-muted small mb-3">
+                                {{ book.meta }}
+                            </p>
+
+                            <button class="btn btn-sm btn-outline-primary mt-auto">
+                                + Add TBR
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                {% endfor %}
+            </div>
+        </section>
+    </main>
+</body>
+
+</html>
